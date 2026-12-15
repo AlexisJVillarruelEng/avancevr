@@ -19,7 +19,7 @@ git fetch && git checkout feature/talentar-final && git lfs pull
 
 1. Abre el proyecto con Unity 6000.7.0f1 y pega la key en ARCamera → *Open Vuforia Engine configuration*.
 2. **iPhone (en Mac):** pon tu Team ID en `Assets/TalentAR/Editor/AppleTeamId.txt` y un bundle id propio (por ejemplo `pe.edu.esan.talentar.tunombre`) en `Assets/TalentAR/Editor/AppleBundleId.txt`. Los dos archivos están en git-ignore. Después cierra Unity y corre `Tools/build_ios.sh`. Los detalles están en la sección iOS, más abajo.
-3. **Android:** menú **TalentAR > Build Android (APK)** y luego `adb install -r Builds/Android/TalentAR.apk`.
+3. **Android (Windows, Mac o Linux):** revisa la sección *Android*, más abajo.
 4. Imprime `Tools/qr/out/TalentAR_hojas_QR_A4.pdf` al 100 % y prueba:
    - el sentido de la inclinación;
    - el tracking a 25-40 cm;
@@ -48,7 +48,18 @@ git fetch && git checkout feature/talentar-final && git lfs pull
   5. Cierra Unity y corre `Tools/build_ios.sh` (si Unity está en otra ruta: `UNITY=/ruta/Unity.app/Contents/MacOS/Unity Tools/build_ios.sh`). Genera el proyecto de Xcode, lo compila, lo firma y lo instala.
   6. La primera vez: en el iPhone, *Ajustes → General → VPN y gestión de dispositivos* → confía en tu certificado.
   Los resultados (JSON/CSV) aparecen en Archivos → *En mi iPhone* → TalentAR. Vuforia no funciona en el simulador.
-- **Android**: menú **TalentAR > Build Android (APK)** → `Builds/Android/TalentAR.apk`; instálalo con `adb install -r Builds/Android/TalentAR.apk` o copiándolo al teléfono.
+- **Android (Windows, Mac o Linux)**:
+  1. En Unity Hub → *Installs* → el engranaje de 6000.7.0f1 → *Add modules*, marca **Android Build Support** con **OpenJDK** y **Android SDK & NDK Tools**. Así no tienes que instalar Android Studio.
+  2. Abre el proyecto y pega la key de Vuforia (ver arriba). Al abrirse, el proyecto queda configurado solo: IL2CPP, ARM64, Android 8.0+ (API 26) y el id `pe.edu.esan.talentar`. En Android no hace falta Team ID ni bundle id propio.
+  3. Compila con el menú **TalentAR > Build Android (APK)**. La primera vez tarda varios minutos, por IL2CPP. El APK queda en `Builds/Android/TalentAR.apk`.
+  4. Instálalo de una de estas dos formas:
+     - **Por cable:** en el teléfono ve a *Ajustes → Acerca del teléfono* y toca 7 veces *Número de compilación*. Luego, en *Opciones de desarrollador*, activa la **Depuración USB**. Conecta el teléfono y acepta el aviso. Después corre:
+       - Mac/Linux: `~/Library/Android/sdk/platform-tools/adb install -r Builds/Android/TalentAR.apk`, o `adb` si lo tienes en el PATH. El adb de Unity está en `<carpeta del editor>/PlaybackEngines/AndroidPlayer/SDK/platform-tools/`.
+       - Windows: `"C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools\adb.exe" install -r Builds\Android\TalentAR.apk`
+     - **Sin cable:** pasa el APK al teléfono (por Drive, WhatsApp como documento o USB), ábrelo y permite *Instalar apps desconocidas* cuando lo pida.
+  5. Abre TalentAR y acepta el permiso de cámara. El teléfono necesita acelerómetro y ser compatible con Vuforia, que es lo normal en cualquier gama media de los últimos años.
+  6. **Resultados (JSON/CSV):** quedan en `Android/data/pe.edu.esan.talentar/files/`. Puedes sacarlos con `adb pull /sdcard/Android/data/pe.edu.esan.talentar/files/talentar_ranking.csv`, o conectando el teléfono a la PC en modo *Transferencia de archivos*. Desde Android 11 la app *Archivos* del teléfono no muestra esa carpeta.
+  7. **Para ver errores en vivo:** `adb logcat -s Unity Vuforia`.
 - **Probar en PC**: con webcam, las flechas o WASD inclinan el tablero. En el celular se usa el acelerómetro.
 - **Tests del núcleo** (laberinto, física, notas, ranking): `dotnet test Tests/TalentAR.Core.Tests`.
 - **Resultados**: se guardan en `talentar_ranking.json` y `.csv`, dentro de `Application.persistentDataPath` (menú **TalentAR > Open results folder**).
