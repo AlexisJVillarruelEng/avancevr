@@ -120,3 +120,16 @@ InitTestScene*.unity*
 *.jks
 *.p12
 *.pfx
+
+# TalentAR: Vuforia license stays local (public repo)
+/Assets/TalentAR/Editor/VuforiaLicense.txt
+/Assets/TalentAR/Editor/VuforiaLicense.txt.meta
+/Assets/Resources/VuforiaConfiguration.asset
+/Assets/Resources/VuforiaConfiguration.asset.meta
+# dotnet test output
+Tests/**/bin/
+Tests/**/obj/
+/Assets/TalentAR/Editor/AppleTeamId.txt
+/Assets/TalentAR/Editor/AppleTeamId.txt.meta
+/Assets/TalentAR/Editor/AppleBundleId.txt
+/Assets/TalentAR/Editor/AppleBundleId.txt.meta

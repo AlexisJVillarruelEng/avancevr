@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QCARConfig>
+  <Tracking>
+    <ImageTarget name="colapso_vuforia" size="0.150000 0.150000" />
+    <ImageTarget name="pacman_vuforia" size="0.150000 0.150000" />
+    <ImageTarget name="laberinto_vuforia" size="0.150000 0.150000" />
+  </Tracking>
+</QCARConfig>

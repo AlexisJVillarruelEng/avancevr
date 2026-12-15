@@ -1,13 +1,47 @@
 # avancevr
 
-Proyecto de Unity **6.5 (6000.5.9f1)**, basado en la plantilla Universal Render Pipeline (URP).
+Proyecto de Unity **6000.7.0f1**, basado en la plantilla Universal Render Pipeline (URP).
 
 ## Abrir el proyecto
 
 1. Clona este repositorio o descarga el ZIP desde **Code**.
 2. En Unity Hub, selecciona **Add → Add project from disk** y elige la carpeta del repositorio.
-3. Ábrelo con Unity **6000.5.9f1** y espera a que se descarguen los paquetes y se importen los recursos.
-4. Abre `Assets/Scenes/SampleScene.unity`.
+3. Ábrelo con Unity **6000.7.0f1** (con *iOS Build Support* y/o *Android Build Support*) y espera a que se descarguen los paquetes y se importen los recursos.
+4. Abre `Assets/TalentAR/Scenes/TalentAR.unity` (menú **TalentAR > Open game scene**).
+
+## TalentAR: puesta en marcha
+
+- **Vuforia**: el paquete `Packages/com.ptc.vuforia.engine-11.4.4.tgz` se guarda con Git LFS (`brew install git-lfs && git lfs install && git lfs pull`). Si no lo tienes, importa `add-vuforia-package-11-4-4.unitypackage`.
+- **Licencia de Vuforia**: la base `meritovr` está firmada por la cuenta de Vuforia de Alexis, así que **solo funciona con una license key de esa cuenta**. Pídesela a Alexis por privado (no la subas: el repo es público) y pégala en ARCamera → *Open Vuforia Engine configuration*, o en `Assets/TalentAR/Editor/VuforiaLicense.txt` (git-ignored; solo se usa si la configuración está vacía). Si la key es de otra cuenta, la app dice *Could not load the QR sheets*. Al abrir el proyecto se aplican solos el nombre de la app, Android IL2CPP + ARM64, la auto-rotación y la escena de build (**TalentAR > Apply project settings** para repetirlo).
+- **Base de datos de los QR**: `Assets/StreamingAssets/Vuforia/meritovr.xml/.dat`, con los targets `laberinto_vuforia`, `pacman_vuforia` y `colapso_vuforia` de 15 cm.
+- **Hojas para imprimir**: `Tools/qr/out/TalentAR_hojas_QR_A4.pdf`, al 100 % y en papel mate. Para regenerarlas: `python3 Tools/qr/generar_qr.py`.
+- **iOS (iPhone, en Mac)**:
+  1. Instala Xcode y corre `sudo xcode-select -s /Applications/Xcode.app`. En Xcode → *Settings → Accounts* agrega tu Apple ID (sirve una cuenta gratis).
+  2. Pon tu Team ID en `Assets/TalentAR/Editor/AppleTeamId.txt` (una línea; lo ves en Xcode → Accounts o en developer.apple.com → Membership). No se sube.
+  3. Crea `Assets/TalentAR/Editor/AppleBundleId.txt` con un id propio, por ejemplo `pe.edu.esan.talentar.tunombre`: `pe.edu.esan.talentar` ya está registrado en el equipo de Alexis y Xcode no te dejará firmarlo. No se sube.
+  4. Conecta el iPhone por cable, confía en la Mac y activa *Ajustes → Privacidad y seguridad → Modo desarrollador*.
+  5. Cierra Unity y corre `Tools/build_ios.sh` (si Unity está en otra ruta: `UNITY=/ruta/Unity.app/Contents/MacOS/Unity Tools/build_ios.sh`). Genera el proyecto de Xcode, lo compila, lo firma y lo instala.
+  6. La primera vez: en el iPhone, *Ajustes → General → VPN y gestión de dispositivos* → confía en tu certificado.
+  Los resultados (JSON/CSV) aparecen en Archivos → *En mi iPhone* → TalentAR. Vuforia no funciona en el simulador.
+- **Android**: menú **TalentAR > Build Android (APK)** → `Builds/Android/TalentAR.apk`; instálalo con `adb install -r Builds/Android/TalentAR.apk` o copiándolo al teléfono.
+- **Probar en PC**: con webcam, las flechas o WASD inclinan el tablero. En el celular se usa el acelerómetro.
+- **Tests del núcleo** (laberinto, física, notas, ranking): `dotnet test Tests/TalentAR.Core.Tests`.
+- **Resultados**: se guardan en `talentar_ranking.json` y `.csv`, dentro de `Application.persistentDataPath` (menú **TalentAR > Open results folder**).
+
+### Código (`Assets/TalentAR/Scripts`, todo en inglés)
+
+| Script | Qué hace |
+|---|---|
+| `QRMazeAnchor` | Registra los 3 QR y acepta solo el del juego elegido; avisa cuando se encuentra o se pierde |
+| `BoardTilt` | Inclinación de la hoja → pendiente (sen θ), con zona muerta de 3°, suavizado y calibración |
+| `MazeGameManager` | Orquestador: estados, pausa si se pierde el QR, 2 niveles, 2 intentos, abandonar = 0 |
+| `MazeGenerator` + `BallController` + `MazeGame` | Laberinto DFS 10×7 y 18×12; física de la bola (fuerza ×40, 6 u/s, colisión continua) |
+| `PacmanGame` | 183 bolitas, 3 vidas, 4 fantasmas con IA en grilla |
+| `CollapseGame` | El suelo cae por anillos, con tiempos calculados por BFS |
+| `StartScreen` + `UiKit` | Las 7 pantallas creadas por código, en vertical y horizontal |
+| `Leaderboard` | Intentos y ranking en JSON; exporta a CSV |
+| `Celebration` | Cartel 3D con la nota y confeti |
+| `Core/*` | Lógica pura en C# con tests (sin depender de Unity) |
 
 ## Proponer cambios
 
