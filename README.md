@@ -2,6 +2,31 @@
 
 Proyecto de Unity **6000.7.0f1**, basado en la plantilla Universal Render Pipeline (URP).
 
+## Para los devs: probar TalentAR en tu teléfono
+
+Antes de empezar, ten en cuenta tres cosas:
+
+1. **Git LFS es obligatorio.** El paquete de Vuforia (`Packages/com.ptc.vuforia.engine-11.4.4.tgz`) está en LFS. Sin LFS, Unity no puede importar Vuforia.
+2. **Unity 6000.7.0f1** (no otra versión), con *iOS Build Support* y/o *Android Build Support*.
+3. **La license key de Vuforia te la pasa Alexis por privado.** La base `meritovr` solo funciona con una key de su cuenta: con otra key, la app dice *Could not load the QR sheets*. Nunca subas la key, porque el repo es público. Si no se puede compartir, crea tu propia base en tu cuenta con los mismos QR (`Tools/qr/out/*_vuforia.jpg`, width 0.15, nombres `laberinto_vuforia`, `pacman_vuforia` y `colapso_vuforia`) y reemplaza `Assets/StreamingAssets/Vuforia/meritovr.*`.
+
+Pasos:
+
+```bash
+brew install git-lfs && git lfs install
+git fetch && git checkout feature/talentar-final && git lfs pull
+```
+
+1. Abre el proyecto con Unity 6000.7.0f1 y pega la key en ARCamera → *Open Vuforia Engine configuration*.
+2. **iPhone (en Mac):** pon tu Team ID en `Assets/TalentAR/Editor/AppleTeamId.txt` y un bundle id propio (por ejemplo `pe.edu.esan.talentar.tunombre`) en `Assets/TalentAR/Editor/AppleBundleId.txt`. Los dos archivos están en git-ignore. Después cierra Unity y corre `Tools/build_ios.sh`. Los detalles están en la sección iOS, más abajo.
+3. **Android:** menú **TalentAR > Build Android (APK)** y luego `adb install -r Builds/Android/TalentAR.apk`.
+4. Imprime `Tools/qr/out/TalentAR_hojas_QR_A4.pdf` al 100 % y prueba:
+   - el sentido de la inclinación;
+   - el tracking a 25-40 cm;
+   - la rotación de pantalla;
+   - los 3 juegos;
+   - el leaderboard y el CSV exportado.
+
 ## Abrir el proyecto
 
 1. Clona este repositorio o descarga el ZIP desde **Code**.
